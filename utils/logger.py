@@ -3,7 +3,7 @@ import sys
 
 def setup_logger(name: str = "signal_detector", log_file: str = "detector.log") -> logging.Logger:
     """
-    Configures and returns a structured logger printing to console (sys.stdout) and writing to a file.
+    Configures and returns a structured logger printing to console (sys.stderr) and writing to a file.
     """
     logger = logging.getLogger(name)
     
@@ -18,8 +18,8 @@ def setup_logger(name: str = "signal_detector", log_file: str = "detector.log") 
         datefmt="%Y-%m-%d %H:%M:%S"
     )
     
-    # Console handler
-    console_handler = logging.StreamHandler(sys.stdout)
+    # Console handler — use stderr so it never interleaves with print() CLI output
+    console_handler = logging.StreamHandler(sys.stderr)
     console_handler.setFormatter(formatter)
     logger.addHandler(console_handler)
     

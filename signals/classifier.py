@@ -21,13 +21,38 @@ def classify_severity(score: int, sentence: str) -> str:
     else:
         return "Low"
 
+def get_context_window(content: str, sentence: str, char_window: int = 45) -> str:
+    """
+    Extracts a focused text window around the matched grievance sentence.
+    """
+    if not content or not sentence:
+        return f'"{sentence}"'
+        
+    idx = content.find(sentence)
+    if idx == -1:
+        idx = content.lower().find(sentence.lower())
+        
+    if idx == -1:
+        return f'"{sentence}"'
+        
+    start_idx = max(0, idx - char_window)
+    end_idx = min(len(content), idx + len(sentence) + char_window)
+    
+    context = content[start_idx:end_idx]
+    
+    prefix = "..." if start_idx > 0 else ""
+    suffix = "..." if end_idx < len(content) else ""
+    
+    return f'{prefix}{context}{suffix}'
+
 def build_signal(
     doc: Document,
     competitor: str,
     category: str,
     score: int,
     breakdown: ScoringBreakdown,
-    sentence: str
+    sentence: str,
+    pain_points: List[str] = None
 ) -> Signal:
     """
     Constructs a validated Signal object from scoring outputs, mapping matched keywords,
@@ -57,6 +82,19 @@ def build_signal(
     # If the document has a valid timestamp we carry it over, else use current time
     detected_at = doc.created_at if doc.created_at else time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     
+    # Generate explicit integer score breakdown dict
+    score_breakdown = {
+        "competitor_detected": breakdown.base_score,
+        "same_sentence_negative_phrase": breakdown.same_sentence_bonus,
+        "token_window_bonus": breakdown.proximity_bonus,
+        "ambiguity_penalty": -breakdown.ambiguity_penalty if breakdown.ambiguity_penalty > 0 else 0,
+        "multiple_complaints_bonus": breakdown.multi_complaint_bonus,
+        "certainty_bonus": breakdown.certainty_bonus,
+        "negation_penalty": -breakdown.negation_penalty if breakdown.negation_penalty > 0 else 0,
+        "non_target_penalty": -breakdown.non_target_penalty if breakdown.non_target_penalty > 0 else 0,
+        "final_score": breakdown.final_score
+    }
+    
     return Signal(
         company=competitor,
         signal_type="competitor_negative_feedback",
@@ -69,5 +107,9 @@ def build_signal(
         severity_level=severity,
         raw_text_snippet=sentence,
         source_platform=doc.platform,
-        scoring_breakdown=breakdown
+        scoring_breakdown=breakdown,
+        pain_points=pain_points or [category],
+        primary_pain_point=category,
+        score_breakdown=score_breakdown,
+        context_window=get_context_window(doc.content, sentence)
     )

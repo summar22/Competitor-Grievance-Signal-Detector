@@ -170,10 +170,40 @@ def run_cli():
         print(f"Source: {sig.source_url} ({sig.source_platform})")
         print(f"Pain Point: {sig.pain_point_category.upper()}")
         print(f"Keywords: {', '.join(sig.matched_keywords)}")
-        print(f"Snippet: \"{sig.raw_text_snippet}\"")
+        print(f"Context Window:\n\"{sig.context_window}\"")
+        
+        # Format score breakdown for terminal readability
+        bd_parts = [f"{k.replace('_', ' ')}: {v:+d}" for k, v in sig.score_breakdown.items() if v != 0 and k != 'final_score']
+        print(f"Score Breakdown: [Base Mention: 40, " + ", ".join(bd_parts) + f" => Final: {sig.signal_score}]")
         print(f"Reason: {sig.reason}")
         print("-" * 50)
         
+    # Print the beautiful Pipeline Summary Dashboard
+    print("\n" + "="*80)
+    print(" PIPELINE SUMMARY")
+    print("="*80)
+    metrics = detector.last_run_metrics
+    print(f"Documents processed:           {metrics['documents_processed']}")
+    print(f"Competitor mentions:           {metrics['competitor_mentions']}")
+    print(f"Candidate grievances:          {metrics['candidate_grievances']}")
+    print(f"Final high-confidence signals: {metrics['high_confidence_signals']}")
+    
+    print("\nTop complained competitor:")
+    if metrics['top_competitors']:
+        for idx, (comp, count) in enumerate(metrics['top_competitors'][:3], 1):
+            print(f"{idx}. {comp} ({count} signal{'s' if count > 1 else ''})")
+    else:
+        print("None detected")
+        
+    print("\nMost common pain point:")
+    if metrics['top_pain_points']:
+        for idx, (pain, count) in enumerate(metrics['top_pain_points'][:3], 1):
+            formatted_pain = pain.replace("_", " ").title()
+            print(f"{idx}. {formatted_pain} ({count} signal{'s' if count > 1 else ''})")
+    else:
+        print("None detected")
+    print("="*80)
+    
     print("\nIngestion pipeline scan completed successfully.")
     
 if __name__ == "__main__":

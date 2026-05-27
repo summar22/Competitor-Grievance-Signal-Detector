@@ -45,6 +45,12 @@ class Signal(BaseModel):
     raw_text_snippet: str
     source_platform: str
     scoring_breakdown: ScoringBreakdown
+    
+    # New advanced fields for production-grade capability
+    pain_points: List[str] = Field(default_factory=list)
+    primary_pain_point: str = ""
+    score_breakdown: Dict[str, int] = Field(default_factory=dict)
+    context_window: str = ""
 
 class TrendSummary(BaseModel):
     """

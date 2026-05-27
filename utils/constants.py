@@ -102,7 +102,7 @@ SCORING_WEIGHTS = {
     "pain_point_certainty": 10,
     "ambiguity_penalty": 15,
     "negation_penalty": 30,
-    "not_grammatical_target_penalty": 20
+    "not_grammatical_target_penalty": 30
 }
 
 # Token proximity window size

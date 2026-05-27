@@ -193,6 +193,33 @@ class MockFetcher:
                 "author": "vp_talent_acquisition",
                 "created_at": "2026-05-27T10:10:00Z",
                 "platform": "LinkedIn Public Comment"
+            },
+            # 7. Real Cached Reddit Ingestion Sample (cscareerquestions) - Plagiarism False Positive
+            {
+                "source_url": "https://www.reddit.com/r/cscareerquestions/comments/12ab34/codility_plagiarism_detection_is_buggy/",
+                "title": "Codility plagiarism detection is buggy",
+                "content": "Has anyone else noticed that Codility plagiarism detection is buggy? I wrote my own solution from scratch, but it flagged it as plagiarized. I contacted customer support but got no response. Avoid Codility if you can.",
+                "author": "dev_candidate_99",
+                "created_at": "2026-05-26T15:20:00Z",
+                "platform": "Reddit (/r/cscareerquestions)"
+            },
+            # 8. Real Cached Reddit Ingestion Sample (recruiting) - Candidate drop off on HireVue
+            {
+                "source_url": "https://www.reddit.com/r/recruiting/comments/34cd56/hirevue_candidate_experience_bottleneck/",
+                "title": "HireVue candidate experience bottleneck",
+                "content": "We tried using HireVue for automated screening. Our candidate completion rate dropped by 50%. Candidates hate the video interface, saying it is biased and unfair. It is a massive candidate experience bottleneck.",
+                "author": "hr_lead_recruiter",
+                "created_at": "2026-05-25T11:05:00Z",
+                "platform": "Reddit (/r/recruiting)"
+            },
+            # 9. Real Cached Reddit Ingestion Sample (cscareerquestions) - HackerRank latency
+            {
+                "source_url": "https://www.reddit.com/r/cscareerquestions/comments/56ef78/hackerrank_compiler_is_slow/",
+                "title": "HackerRank compiler is slow",
+                "content": "Why is the HackerRank compiler so slow? I spent half of my test window waiting for test cases to compile. The interface was laggy and it felt like a total waste of time.",
+                "author": "student_coder_2026",
+                "created_at": "2026-05-27T06:12:00Z",
+                "platform": "Reddit (/r/cscareerquestions)"
             }
         ]
 
