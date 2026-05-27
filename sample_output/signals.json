@@ -1,0 +1,147 @@
+[
+  {
+    "company": "HireVue",
+    "signal_type": "competitor_negative_feedback",
+    "source_url": "https://www.trustpilot.com/reviews/hv9876",
+    "matched_keywords": [
+      "HireVue",
+      "bias",
+      "biased"
+    ],
+    "pain_point_category": "fairness",
+    "signal_score": 75,
+    "detected_at": "2026-05-25T14:30:00Z",
+    "reason": "Detected competitor mention (HireVue) with a 'fairness' grievance ('biased, bias') in Trustpilot. Score details: Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negative phrase is within token window of size 6 (+15).",
+    "severity_level": "High",
+    "raw_text_snippet": "HireVue automated video is biased.",
+    "source_platform": "Trustpilot",
+    "scoring_breakdown": {
+      "base_score": 40,
+      "same_sentence_bonus": 20,
+      "proximity_bonus": 15,
+      "multi_complaint_bonus": 0,
+      "certainty_bonus": 0,
+      "ambiguity_penalty": 0,
+      "negation_penalty": 0,
+      "non_target_penalty": 0,
+      "final_score": 75,
+      "explanation": "Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negative phrase is within token window of size 6 (+15)."
+    }
+  },
+  {
+    "company": "Codility",
+    "signal_type": "competitor_negative_feedback",
+    "source_url": "https://hr-tech-insider.blogspot.com/2026/05/comparing-hiring-platforms.html",
+    "matched_keywords": [
+      "Codility",
+      "slow",
+      "inaccurate scoring"
+    ],
+    "pain_point_category": "speed",
+    "signal_score": 70,
+    "detected_at": "2026-05-26T16:45:00Z",
+    "reason": "Detected competitor mention (Codility) with a 'speed' grievance ('slow, inaccurate scoring') in Web Blog. Score details: Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negative phrase is within token window of size 6 (+15). Multiple competitors mentioned in sentence, causing ambiguity (-15). Multiple complaints detected in sentence (+10).",
+    "severity_level": "Medium",
+    "raw_text_snippet": "HackerRank has a great library, but Codility was very slow to load and had inaccurate scoring on multiple JavaScript test cases.",
+    "source_platform": "Web Blog",
+    "scoring_breakdown": {
+      "base_score": 40,
+      "same_sentence_bonus": 20,
+      "proximity_bonus": 15,
+      "multi_complaint_bonus": 10,
+      "certainty_bonus": 0,
+      "ambiguity_penalty": 15,
+      "negation_penalty": 0,
+      "non_target_penalty": 0,
+      "final_score": 70,
+      "explanation": "Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negative phrase is within token window of size 6 (+15). Multiple competitors mentioned in sentence, causing ambiguity (-15). Multiple complaints detected in sentence (+10)."
+    }
+  },
+  {
+    "company": "Codility",
+    "signal_type": "competitor_negative_feedback",
+    "source_url": "https://hr-tech-insider.blogspot.com/2026/05/comparing-hiring-platforms.html",
+    "matched_keywords": [
+      "Codility",
+      "slow",
+      "inaccurate scoring"
+    ],
+    "pain_point_category": "reliability",
+    "signal_score": 65,
+    "detected_at": "2026-05-26T16:45:00Z",
+    "reason": "Detected competitor mention (Codility) with a 'reliability' grievance ('slow, inaccurate scoring') in Web Blog. Score details: Competitor detected in text (+40). Negative phrase in the same sentence (+20). Multiple competitors mentioned in sentence, causing ambiguity (-15). Multiple complaints detected in sentence (+10). High-certainty complaint keyword 'inaccurate scoring' (+10).",
+    "severity_level": "Medium",
+    "raw_text_snippet": "HackerRank has a great library, but Codility was very slow to load and had inaccurate scoring on multiple JavaScript test cases.",
+    "source_platform": "Web Blog",
+    "scoring_breakdown": {
+      "base_score": 40,
+      "same_sentence_bonus": 20,
+      "proximity_bonus": 0,
+      "multi_complaint_bonus": 10,
+      "certainty_bonus": 10,
+      "ambiguity_penalty": 15,
+      "negation_penalty": 0,
+      "non_target_penalty": 0,
+      "final_score": 65,
+      "explanation": "Competitor detected in text (+40). Negative phrase in the same sentence (+20). Multiple competitors mentioned in sentence, causing ambiguity (-15). Multiple complaints detected in sentence (+10). High-certainty complaint keyword 'inaccurate scoring' (+10)."
+    }
+  },
+  {
+    "company": "HackerRank",
+    "signal_type": "competitor_negative_feedback",
+    "source_url": "https://hr-tech-insider.blogspot.com/2026/05/comparing-hiring-platforms.html",
+    "matched_keywords": [
+      "HackerRank",
+      "slow",
+      "inaccurate scoring"
+    ],
+    "pain_point_category": "reliability",
+    "signal_score": 60,
+    "detected_at": "2026-05-26T16:45:00Z",
+    "reason": "Detected competitor mention (HackerRank) with a 'reliability' grievance ('slow, inaccurate scoring') in Web Blog. Score details: Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negativity targets another competitor (Codility) closer to the phrase (-20). Multiple complaints detected in sentence (+10). High-certainty complaint keyword 'inaccurate scoring' (+10).",
+    "severity_level": "Medium",
+    "raw_text_snippet": "HackerRank has a great library, but Codility was very slow to load and had inaccurate scoring on multiple JavaScript test cases.",
+    "source_platform": "Web Blog",
+    "scoring_breakdown": {
+      "base_score": 40,
+      "same_sentence_bonus": 20,
+      "proximity_bonus": 0,
+      "multi_complaint_bonus": 10,
+      "certainty_bonus": 10,
+      "ambiguity_penalty": 0,
+      "negation_penalty": 0,
+      "non_target_penalty": 20,
+      "final_score": 60,
+      "explanation": "Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negativity targets another competitor (Codility) closer to the phrase (-20). Multiple complaints detected in sentence (+10). High-certainty complaint keyword 'inaccurate scoring' (+10)."
+    }
+  },
+  {
+    "company": "HackerRank",
+    "signal_type": "competitor_negative_feedback",
+    "source_url": "https://hr-tech-insider.blogspot.com/2026/05/comparing-hiring-platforms.html",
+    "matched_keywords": [
+      "HackerRank",
+      "slow",
+      "inaccurate scoring"
+    ],
+    "pain_point_category": "speed",
+    "signal_score": 50,
+    "detected_at": "2026-05-26T16:45:00Z",
+    "reason": "Detected competitor mention (HackerRank) with a 'speed' grievance ('slow, inaccurate scoring') in Web Blog. Score details: Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negativity targets another competitor (Codility) closer to the phrase (-20). Multiple complaints detected in sentence (+10).",
+    "severity_level": "Medium",
+    "raw_text_snippet": "HackerRank has a great library, but Codility was very slow to load and had inaccurate scoring on multiple JavaScript test cases.",
+    "source_platform": "Web Blog",
+    "scoring_breakdown": {
+      "base_score": 40,
+      "same_sentence_bonus": 20,
+      "proximity_bonus": 0,
+      "multi_complaint_bonus": 10,
+      "certainty_bonus": 0,
+      "ambiguity_penalty": 0,
+      "negation_penalty": 0,
+      "non_target_penalty": 20,
+      "final_score": 50,
+      "explanation": "Competitor detected in text (+40). Negative phrase in the same sentence (+20). Negativity targets another competitor (Codility) closer to the phrase (-20). Multiple complaints detected in sentence (+10)."
+    }
+  }
+]

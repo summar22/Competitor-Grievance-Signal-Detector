@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+detector.log
+
+# Database
+signals.db
+
+# Pytest
+.pytest_cache/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Gemini
+.gemini/
