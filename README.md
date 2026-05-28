@@ -51,7 +51,6 @@ Verify code behavior, token-proximity math, and negation logic:
 ```bash
 pytest tests/
 ```
-
 ---
 
 ## Data Ingestion Approach

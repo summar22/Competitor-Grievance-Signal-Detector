@@ -147,7 +147,7 @@ def run_cli():
     # Serve path
     if args.serve:
         logger.info(f"Starting API server on http://localhost:{args.port}...")
-        uvicorn.run("handler:app", host="0.0.0.0", port=args.port, reload=False)
+        uvicorn.run("handler:app", host="127.0.0.1", port=args.port, reload=False)
         sys.exit(0)
 
     # CLI scan path
